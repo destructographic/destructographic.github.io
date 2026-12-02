@@ -1,0 +1,9 @@
+# robots.txt for destructographic.com
+#
+# /rx/flashcards/ is a study reference generated from a separate source repository; it is not for search
+# indexing, archiving or AI training (its page also carries noindex/noai robots meta tags).
+# A crawler obeys only the most specific User-agent group that names it: if a group for a named crawler is
+# added below, repeat "Disallow: /rx/flashcards/" in that group.
+
+User-agent: *
+Disallow: /rx/flashcards/
