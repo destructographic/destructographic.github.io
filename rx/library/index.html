@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Offline Study Library</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-brand">OFFLINE STUDY LIBRARY</div>
+      <button type="button" class="icon-btn" id="btn-settings" aria-label="Library settings and storage" aria-expanded="false" aria-controls="settings-panel" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="alert-banner" id="alert-banner" role="status" aria-live="polite" hidden></div>
+
+    <input
+      type="file"
+      id="file-input"
+      accept=".zip,.html,.htm,application/zip,application/x-zip-compressed,text/html"
+      multiple
+      hidden
+    >
+
+    <!-- Settings / Management Panel -->
+    <section class="settings-panel" id="settings-panel" aria-label="Library management" hidden>
+      <div class="settings-head">
+        <h2 class="settings-title">Library &amp; storage</h2>
+        <button type="button" class="text-btn" id="btn-settings-close">Done</button>
+      </div>
+
+      <dl class="status-grid">
+        <div class="status-row">
+          <dt>Offline readiness</dt>
+          <dd id="stat-sw">Checking…</dd>
+        </div>
+        <div class="status-row">
+          <dt>Imported library</dt>
+          <dd id="stat-library">None</dd>
+        </div>
+        <div class="status-row">
+          <dt>Browser storage</dt>
+          <dd id="stat-storage">Checking…</dd>
+        </div>
+        <div class="status-row">
+          <dt>Persistent storage</dt>
+          <dd id="stat-persist">Checking…</dd>
+        </div>
+      </dl>
+
+      <div class="settings-actions">
+        <button type="button" class="btn btn-primary" id="btn-replace">Replace library</button>
+        <button type="button" class="btn btn-secondary" id="btn-export">Export ZIP</button>
+        <button type="button" class="btn btn-secondary" id="btn-request-persist" hidden>Request persistent storage</button>
+        <button type="button" class="btn btn-danger" id="btn-remove">Remove library</button>
+      </div>
+
+      <div class="confirm-box" id="remove-confirm" hidden>
+        <p class="confirm-text">Remove all imported textbooks from this device? Reading positions stored by the browser are kept unless cleared in browser settings.</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-danger-solid" id="btn-remove-confirm">Yes, remove library</button>
+          <button type="button" class="btn btn-secondary" id="btn-remove-cancel">Cancel</button>
+        </div>
+      </div>
+
+      <p class="settings-note" id="stat-import-meta"></p>
+    </section>
+
+    <main class="app-main">
+      <!-- Empty / First Launch View -->
+      <section class="view-empty" id="view-empty">
+        <h1 class="hero-title">Set up your library</h1>
+        <p class="hero-sub">Import your local textbooks to enable offline reading.</p>
+
+        <div class="import-card">
+          <div class="import-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 14a4 4 0 0 1 4-4h9.5l4 4H38a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V14z"/>
+            </svg>
+          </div>
+          <h2 class="import-title">Import library</h2>
+          <p class="import-sub">Select ZIP archive or HTML files</p>
+          <button type="button" class="btn btn-green" id="btn-choose-files">Choose files</button>
+        </div>
+      </section>
+
+      <!-- Populated Library View -->
+      <section class="view-library" id="view-library" hidden>
+        <h1 class="hero-title">Your textbooks</h1>
+        <div class="book-list" id="book-list"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-row" id="footer-empty">
+        <svg class="footer-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span>Files never leave your device.</span>
+      </div>
+
+      <div class="footer-row" id="footer-library" hidden>
+        <svg class="footer-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <ellipse cx="12" cy="5" rx="8" ry="3"/>
+          <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+          <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>
+        </svg>
+        <span id="footer-library-text">Library stored on device</span>
+      </div>
+
+      <p class="footer-meta" id="footer-meta"></p>
+    </footer>
+  </div>
+
+  <script src="./vendor/fflate.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
