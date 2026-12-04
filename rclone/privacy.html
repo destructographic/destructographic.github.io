@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · rclone-drive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Privacy policy</h1>
+    <p class="muted">rclone-drive · Effective December 3, 2026</p>
+    <nav>
+      <a href="./">Home</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of service</a>
+    </nav>
+  </header>
+
+  <h2>Scope</h2>
+  <p>
+    This policy covers the <strong>rclone-drive</strong> Google OAuth application. It is a private,
+    single-user integration through which the <a href="https://rclone.org/">rclone</a> command-line tool
+    transfers files between the operator's own Linux workstation and the operator's own Google Drive.
+    It is not offered to the public, and no other people's accounts are authorized to use it.
+  </p>
+
+  <h2>Google user data accessed</h2>
+  <p>
+    The application requests a single Google Drive scope, <code>https://www.googleapis.com/auth/drive.file</code>.
+    It can create, read, update and delete only the Drive files and folders that rclone created through this
+    application, or that were explicitly opened with it. It has no access to any other Drive content,
+    email, contacts, calendar or profile data.
+  </p>
+
+  <h2>How data is used</h2>
+  <ul>
+    <li>Drive data is used only to perform file transfers and listings that the operator starts on
+      their own workstation, such as uploading, listing, downloading and deleting files.</li>
+    <li>Data is not used for advertising, analytics, profiling, or training machine-learning models.</li>
+    <li>Data is not sold, shared with, or transferred to any third party.</li>
+  </ul>
+
+  <h2>Storage of credentials and data</h2>
+  <ul>
+    <li>The OAuth client credentials and the access and refresh tokens are stored only in the local rclone
+      configuration file on the operator's workstation. Only the operator's Linux user account can read it.</li>
+    <li>Credentials and tokens are not uploaded to any server and are not kept in source control.</li>
+    <li>Files transferred by rclone are stored only on the operator's workstation and in the operator's
+      Google Drive, which keeps them private unless the operator chooses to share them.</li>
+    <li>No server, database or logging service is operated for this application. rclone talks directly to
+      Google's APIs over HTTPS.</li>
+  </ul>
+
+  <h2>Retention and deletion</h2>
+  <p>
+    Files remain in Google Drive until the operator deletes them. To revoke the application's access
+    at any time, remove it under <a href="https://myaccount.google.com/connections">Google Account →
+    Third-party apps &amp; services</a>, or delete the local rclone configuration. Revoking access
+    invalidates the stored tokens.
+  </p>
+
+  <h2>Google API Services User Data Policy</h2>
+  <p>
+    The application's use of information received from Google APIs follows the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+    including the Limited Use requirements.
+  </p>
+
+  <h2>Changes and contact</h2>
+  <p>
+    If this policy changes, this page will be updated and its effective date revised.
+    The operator can be reached through <a href="https://github.com/destructographic">github.com/destructographic</a>.
+  </p>
+</main>
+</body>
+</html>

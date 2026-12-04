@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rclone-drive</title>
+  <meta name="description" content="rclone-drive: a private, single-user rclone integration with Google Drive.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>rclone-drive</h1>
+    <p class="muted">A private, single-user rclone integration with Google Drive</p>
+    <nav>
+      <a href="./">Home</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of service</a>
+    </nav>
+  </header>
+
+  <h2>What this is</h2>
+  <p>
+    <strong>rclone-drive</strong> is the Google OAuth application that the open-source
+    <a href="https://rclone.org/">rclone</a> command-line tool uses to transfer files between
+    the operator's own Linux workstation and the operator's own Google Drive.
+  </p>
+  <p>
+    It is not a public service. There is no website sign-in, no hosted backend and no other users.
+    The only Google account that authorizes it is the operator's own.
+  </p>
+
+  <h2>What it accesses</h2>
+  <p>
+    The application requests only the Google Drive scope <code>drive.file</code>. With that scope,
+    rclone can see and manage only files and folders that it created itself, or that were
+    explicitly opened with it. It cannot read the rest of the Google Drive.
+  </p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>rclone runs locally on the operator's workstation and talks directly to the Google Drive API.</li>
+    <li>OAuth credentials and access tokens are stored only in the local rclone configuration file,
+      which only the operator's Linux user account can read.</li>
+    <li>Files are transferred only between that workstation and the operator's Google Drive.
+      Nothing passes through any server operated for this application.</li>
+  </ul>
+
+  <h2>Policies</h2>
+  <ul>
+    <li><a href="privacy.html">Privacy policy</a></li>
+    <li><a href="terms.html">Terms of service</a></li>
+  </ul>
+
+  <footer>
+    rclone is an independent open-source project and is not affiliated with this page.
+    Google Drive is a trademark of Google LLC.
+  </footer>
+</main>
+</body>
+</html>
