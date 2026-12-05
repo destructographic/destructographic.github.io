@@ -1,0 +1,67 @@
+/* Phase 9 — PTCB Flashcards PWA offline-readiness indicator */
+
+.pwa-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin: 0 0 .8rem;
+  padding: .42rem .72rem;
+  border-radius: .6rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  font-size: .8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.pwa-status::before {
+  content: "";
+  flex: 0 0 auto;
+  width: .48rem;
+  height: .48rem;
+  border-radius: 999px;
+  background: var(--faint);
+}
+
+.pwa-status.is-ready::before,
+.pwa-status.is-offline::before {
+  background: var(--p-added);
+}
+
+.pwa-status.is-caching::before {
+  background: var(--accent);
+}
+
+.pwa-status.is-update {
+  border-color: var(--p-conflict-border);
+  background: var(--p-conflict-bg);
+  color: var(--ink);
+}
+
+.pwa-status.is-update::before {
+  background: var(--p-conflict);
+}
+
+.pwa-reload {
+  margin-left: auto;
+  padding: .14rem .55rem;
+  border-radius: .4rem;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-subtle);
+  color: var(--accent-hover);
+  font-size: .78rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pwa-reload:hover,
+.pwa-reload:focus-visible {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+@media print {
+  .pwa-status { display: none; }
+}
