@@ -1,11 +1,11 @@
-/* Phase 9 — PTCB Flashcards PWA offline-readiness indicator */
+/* Phase 9 — PTCB Flashcards PWA offline-readiness indicator and footer branding */
 
 .pwa-status {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .45rem;
-  margin: 0 0 .8rem;
+  margin: .35rem 0 .8rem;
   padding: .42rem .72rem;
   border-radius: .6rem;
   border: 1px solid var(--border-subtle);
@@ -60,6 +60,33 @@
 .pwa-reload:focus-visible {
   border-color: var(--accent);
   color: var(--ink);
+}
+
+.about > .disc {
+  margin: .65rem 0 .85rem;
+  font-size: .85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.about > .prefnote {
+  margin: .95rem 0 .15rem;
+  padding-top: .7rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: .8rem;
+  line-height: 1.45;
+  color: var(--faint);
+}
+
+.brand-foot {
+  margin-top: 1.1rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--faint);
 }
 
 @media print {
