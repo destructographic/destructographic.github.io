@@ -3,7 +3,8 @@
 
   /* Phase 9–10 — PTCB Flashcards PWA:
      1) Study Library unified sticky topbar & collapsible search panel with blur-before-hide keyboard dismissal.
-     2) Service Worker registration, offline-readiness indicator and versioned update handling (scoped to ./). */
+     2) Service Worker registration, offline-readiness indicator and versioned update handling (scoped to ./).
+     3) Phase 10 on-device acceptance verified (30/30); deterministic cache bump for update-notice capture. */
   var CACHE_PREFIX = "ptcb-flashcards-";
   var doc = document;
   var root = doc.documentElement;
