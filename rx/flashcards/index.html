@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'sha256-Og/WBLQQLcReH6HIhElAp8B+M5/P5gVBkIcwVaSFtMM='; script-src 'self' 'sha256-3X7qBBMRnf3MRmv0UglBBFMcb+1bl56xubCesr+BRWM='; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'sha256-Og/WBLQQLcReH6HIhElAp8B+M5/P5gVBkIcwVaSFtMM='; script-src 'self' 'sha256-pauWQNQLXysFcCNAYj6VrX8ggsilddG4r1y/JSJHvVg='; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d1117">
@@ -20,7 +20,6 @@
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-<link rel="stylesheet" href="./pwa.css">
 <style>/* Phase 6 — Mobile Drug Reference (aligned to Study Library GitHub Dark theme) */
 
 :root {
@@ -751,18 +750,30 @@ section > h3 { margin: 1rem 0 .35rem; }
   .tools, .prefs { display: none; }
 }
 </style>
+<link rel="stylesheet" href="./pwa.css">
 </head>
 <body>
-<header class="head">
-<div class="row"><h1>PTCB Drug Reference</h1><a class="tolist" href="#about">About</a></div>
-<div class="prefs" id="prefs" hidden><button type="button" id="smaller" aria-label="Smaller text">A−</button><span id="size" aria-live="polite">100%</span><button type="button" id="larger" aria-label="Larger text">A+</button><button type="button" id="theme" aria-label="Theme">Theme: Auto</button><button type="button" id="expand">Expand all</button></div>
-</header>
-<div class="bar">
-<div class="tools" id="tools" hidden>
-<input type="search" id="q" placeholder="Search brand, generic or class" aria-label="Search brand, generic or class" autocomplete="off" spellcheck="false">
-<p class="count" id="count" aria-live="polite"></p>
+<header class="topbar bar" id="topbar">
+<div class="topbar-inner">
+<button type="button" class="bar-btn js-only" id="expand" hidden>Expand all</button>
+<span class="bar-spacer"></span>
+<button type="button" class="bar-btn js-only" id="btn-search" aria-expanded="false" aria-controls="search-panel" aria-label="Search flashcards" hidden>Search</button>
+<div class="font-group js-only" id="prefs" aria-label="Text size controls" hidden><button type="button" class="bar-btn" id="smaller" aria-label="Smaller text">A−</button><span class="font-readout" id="size" aria-live="polite">100%</span><button type="button" class="bar-btn" id="larger" aria-label="Larger text">A+</button></div>
 </div>
-<nav class="az" aria-label="Alphabetical index"><a href="#L-A">A</a><a href="#L-B">B</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-F">F</a><a href="#L-G">G</a><a href="#L-H">H</a><a href="#L-I">I</a><span class="off">J</span><a href="#L-K">K</a><a href="#L-L">L</a><a href="#L-M">M</a><a href="#L-N">N</a><a href="#L-O">O</a><a href="#L-P">P</a><span class="off">Q</span><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a><a href="#L-X">X</a><span class="off">Y</span><a href="#L-Z">Z</a></nav>
+<div class="search-panel" id="search-panel" hidden>
+<div class="search-inner" id="tools" hidden>
+<div class="search-row">
+<input type="search" class="search-input" id="q" placeholder="Search brand, generic or class" aria-label="Search brand, generic or class" autocomplete="off" spellcheck="false">
+<button type="button" class="bar-btn" id="btn-search-close" title="Close search" aria-label="Close search">✕</button>
+</div>
+<div class="search-meta"><p class="count" id="count" aria-live="polite"></p></div>
+</div>
+</div>
+<div class="az-strip"><nav class="az" aria-label="Alphabetical index"><a href="#L-A">A</a><a href="#L-B">B</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-F">F</a><a href="#L-G">G</a><a href="#L-H">H</a><a href="#L-I">I</a><span class="off">J</span><a href="#L-K">K</a><a href="#L-L">L</a><a href="#L-M">M</a><a href="#L-N">N</a><a href="#L-O">O</a><a href="#L-P">P</a><span class="off">Q</span><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a><a href="#L-X">X</a><span class="off">Y</span><a href="#L-Z">Z</a></nav></div>
+</header>
+<div class="ref-banner">
+<p class="ref-eyebrow">PTCB Flashcards</p>
+<div class="ref-title-row"><h1>PTCB Drug Reference</h1><button type="button" class="bar-btn js-only" id="theme" aria-label="Theme" hidden>Theme: Auto</button></div>
 </div>
 <main>
 <p class="pwa-status" id="pwa-status" role="status" aria-live="polite" hidden></p>
@@ -809,7 +820,7 @@ section > h3 { margin: 1rem 0 .35rem; }
   }
 
   /* text size */
-  var STEPS = [87.5, 100, 112.5, 125, 150];
+  var STEPS = [87.5, 100, 112.5, 125, 137.5, 150];
   var size = parseFloat(get(KEYS.text));
   if (STEPS.indexOf(size) < 0) { size = 100; }
   function applySize() {

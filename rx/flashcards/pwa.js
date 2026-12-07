@@ -1,12 +1,81 @@
 (function () {
   "use strict";
 
-  /* Phase 9 — PTCB Flashcards PWA registration, offline-readiness indicator and update handling.
-     Strictly scoped to ./ (never touches sibling apps or caches). */
+  /* Phase 9–10 — PTCB Flashcards PWA:
+     1) Study Library unified sticky topbar & collapsible search panel with blur-before-hide keyboard dismissal.
+     2) Service Worker registration, offline-readiness indicator and versioned update handling (scoped to ./). */
   var CACHE_PREFIX = "ptcb-flashcards-";
-  var statusEl = document.getElementById("pwa-status");
+  var doc = document;
+  var root = doc.documentElement;
+  var statusEl = doc.getElementById("pwa-status");
   var ready = false;
   var updateReady = false;
+
+  /* ==================== Sticky Topbar & Collapsible Search ==================== */
+
+  function syncBarHeight() {
+    var bar = doc.getElementById("topbar");
+    if (bar) {
+      root.style.setProperty("--bar-h", bar.offsetHeight + "px");
+    }
+  }
+
+  function initToolbar() {
+    var jsControls = doc.querySelectorAll(".js-only");
+    for (var i = 0; i < jsControls.length; i++) {
+      jsControls[i].hidden = false;
+    }
+
+    var searchBtn = doc.getElementById("btn-search");
+    var searchPanel = doc.getElementById("search-panel");
+    var searchInput = doc.getElementById("q");
+    var closeSearchBtn = doc.getElementById("btn-search-close");
+
+    function setSearchOpen(open) {
+      if (!searchPanel || !searchBtn) { return; }
+      if (!open && searchInput) {
+        searchInput.blur();
+      }
+      searchPanel.hidden = !open;
+      searchBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        syncBarHeight();
+        if (searchInput) { searchInput.focus(); }
+      } else {
+        if (searchInput && searchInput.value) {
+          searchInput.value = "";
+          searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        syncBarHeight();
+      }
+    }
+
+    if (searchBtn) {
+      searchBtn.addEventListener("click", function () {
+        setSearchOpen(searchPanel.hidden);
+      });
+    }
+    if (closeSearchBtn) {
+      closeSearchBtn.addEventListener("click", function () {
+        setSearchOpen(false);
+      });
+    }
+    if (searchInput) {
+      searchInput.addEventListener("input", syncBarHeight);
+      if (searchInput.value) {
+        setSearchOpen(true);
+      }
+    }
+    doc.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && searchPanel && !searchPanel.hidden) {
+        setSearchOpen(false);
+      }
+    });
+    window.addEventListener("resize", syncBarHeight);
+    syncBarHeight();
+  }
+
+  /* ==================== Offline Readiness & Service Worker ==================== */
 
   function setStatus(kind, text, showReload) {
     if (!statusEl) { return; }
@@ -14,11 +83,11 @@
     while (statusEl.firstChild) {
       statusEl.removeChild(statusEl.firstChild);
     }
-    var msg = document.createElement("span");
+    var msg = doc.createElement("span");
     msg.textContent = text;
     statusEl.appendChild(msg);
     if (showReload) {
-      var link = document.createElement("a");
+      var link = doc.createElement("a");
       link.className = "pwa-reload";
       link.href = "./";
       link.textContent = "Reload";
@@ -58,7 +127,7 @@
     }).catch(function () { return false; });
   }
 
-  function init() {
+  function initServiceWorker() {
     if (!("serviceWorker" in navigator) || !window.isSecureContext) {
       setStatus("unavailable", "Offline app caching is unavailable in this viewer.", false);
       return;
@@ -108,8 +177,8 @@
           }
         });
       }).then(function () {
-        document.addEventListener("visibilitychange", function () {
-          if (document.visibilityState === "visible" && navigator.onLine !== false) {
+        doc.addEventListener("visibilitychange", function () {
+          if (doc.visibilityState === "visible" && navigator.onLine !== false) {
             reg.update().catch(function () {});
           }
         });
@@ -119,8 +188,13 @@
     });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+  function init() {
+    initToolbar();
+    initServiceWorker();
+  }
+
+  if (doc.readyState === "loading") {
+    doc.addEventListener("DOMContentLoaded", init);
   } else {
     init();
   }

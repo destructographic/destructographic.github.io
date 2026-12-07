@@ -1,11 +1,219 @@
-/* Phase 9 — PTCB Flashcards PWA offline-readiness indicator and footer branding */
+/* Phase 9–10 — PTCB Flashcards PWA (Study Library unified sticky toolbar, collapsible search & footer) */
+
+/* ==================== Unified Sticky Top Bar (mirrors Study Library Reader) ==================== */
+
+:root {
+  --bar: rgba(13, 17, 23, 0.95);
+}
+
+:root[data-theme="light"] {
+  --bar: rgba(246, 248, 250, 0.95);
+}
+
+.topbar.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin-top: 0;
+  padding: env(safe-area-inset-top, 0px) 0 0;
+  background: var(--bar);
+  border-bottom: 1px solid var(--border);
+}
+
+@supports ((-webkit-backdrop-filter: blur(8px)) or (backdrop-filter: blur(8px))) {
+  .topbar.bar {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.topbar.bar > * {
+  max-width: none;
+}
+
+.topbar-inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 6.4px 10.4px;
+  display: flex;
+  align-items: center;
+  gap: 5.6px;
+}
+
+.bar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4.8px;
+  min-height: 37.6px;
+  min-width: 37.6px;
+  padding: 4px 9.6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: clamp(13px, 0.85rem, 15px);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.bar-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--faint);
+  color: var(--ink);
+}
+
+.bar-btn[aria-expanded="true"],
+.bar-btn.active {
+  background: var(--accent-subtle);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+.bar-spacer {
+  flex: 1 1 auto;
+}
+
+.font-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.2px;
+}
+
+.font-group .bar-btn {
+  min-width: 35.2px;
+  padding: 4px 7.2px;
+  font-weight: 600;
+}
+
+.font-readout,
+#size.font-readout {
+  min-width: 43.2px;
+  text-align: center;
+  font-size: 12.2px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 390px) {
+  .font-readout,
+  #size.font-readout {
+    display: none;
+  }
+}
+
+/* ==================== Collapsible Search Panel (mirrors Study Library Reader) ==================== */
+
+.search-panel {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface);
+}
+
+.search-inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 8px 10.4px 8.8px;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 5.6px;
+}
+
+#q.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  min-height: 38.4px;
+  padding: 5.6px 10.4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: clamp(14.5px, 0.95rem, 17px);
+  box-shadow: none;
+}
+
+#q.search-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-subtle);
+}
+
+.search-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.search-meta .count {
+  margin: 5.6px 0 0;
+  font-size: 12.8px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== Sticky Horizontal A–Z Bar (preserved verbatim inside topbar) ==================== */
+
+.az-strip {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.az-strip .az {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 6px 10.4px 6.4px;
+}
+
+/* ==================== Scrolling Page Banner (mirrors Study Library Reader) ==================== */
+
+.ref-banner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem 1rem .45rem;
+}
+
+.ref-eyebrow {
+  margin: 0 0 .25rem;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ref-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem .6rem;
+}
+
+.ref-title-row h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* ==================== Offline-Readiness Indicator ==================== */
 
 .pwa-status {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .45rem;
-  margin: .35rem 0 .8rem;
+  margin: .2rem 0 .8rem;
   padding: .42rem .72rem;
   border-radius: .6rem;
   border: 1px solid var(--border-subtle);
@@ -62,6 +270,8 @@
   color: var(--ink);
 }
 
+/* ==================== Relocated About Notes & Footer Branding ==================== */
+
 .about > .disc {
   margin: .65rem 0 .85rem;
   font-size: .85rem;
@@ -89,6 +299,16 @@
   color: var(--faint);
 }
 
+@media (max-width: 380px) {
+  .ref-title-row h1 {
+    font-size: 1.25rem;
+  }
+}
+
 @media print {
-  .pwa-status { display: none; }
+  .topbar.bar,
+  .pwa-status,
+  #theme {
+    display: none !important;
+  }
 }

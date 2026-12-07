@@ -11,7 +11,7 @@
  */
 
 var CACHE_PREFIX = "ptcb-flashcards-";
-var CACHE_NAME = "ptcb-flashcards-e96283d9c20c";
+var CACHE_NAME = "ptcb-flashcards-1e078724955c";
 
 /* Precached files (index.html is stored once and served for both "./" and "index.html"). */
 var PRECACHE_PATHS = [
