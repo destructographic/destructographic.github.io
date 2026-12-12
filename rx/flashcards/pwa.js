@@ -4,7 +4,10 @@
   /* Phase 9–10 — PTCB Flashcards PWA:
      1) Study Library unified sticky topbar & collapsible search panel with blur-before-hide keyboard dismissal.
      2) Service Worker registration, offline-readiness indicator and versioned update handling (scoped to ./).
-     3) Phase 10 on-device acceptance verified (30/30); deterministic cache bump for update-notice capture. */
+     3) Phase 10 on-device acceptance verified (30/30); deterministic cache bump for update-notice capture.
+     4) Phase 11 stage 6: offline readiness is reported only from the active worker's own cache, and only when that
+        cache carries its completion marker (an interrupted install never counts). The update notice requires the
+        same of the new worker's cache. The result of each check is recorded on <html data-ptcb-offline-ready>. */
   var CACHE_PREFIX = "ptcb-flashcards-";
   var doc = document;
   var root = doc.documentElement;
@@ -102,11 +105,11 @@
   }
 
   function renderReadyState() {
+    if (!ready) { return; }
     if (updateReady) {
       setStatus("update", "Updated reference cached for offline use.", true);
       return;
     }
-    if (!ready) { return; }
     if (navigator.onLine === false) {
       setStatus("offline", "Offline ready \u00b7 Working offline", false);
     } else {
@@ -114,18 +117,62 @@
     }
   }
 
-  function hasFlashcardsCache() {
-    if (!("caches" in window)) { return Promise.resolve(false); }
-    return window.caches.keys().then(function (keys) {
-      var own = keys.filter(function (k) { return k.indexOf(CACHE_PREFIX) === 0; });
-      if (!own.length) { return false; }
-      return window.caches.open(own[own.length - 1]).then(function (cache) {
-        return cache.match(new URL("./", window.location.href).href).then(function (hit) {
-          if (hit) { return true; }
-          return cache.match(new URL("index.html", window.location.href).href).then(Boolean);
+  /* Ask the active worker which cache it serves (MessageChannel reply), with a short timeout. */
+  function activeCacheInfo(worker) {
+    return new Promise(function (resolve) {
+      if (!worker) { resolve(null); return; }
+      var channel = new MessageChannel();
+      var timer = setTimeout(function () { resolve(null); }, 3000);
+      channel.port1.onmessage = function (ev) {
+        clearTimeout(timer);
+        resolve(ev.data && ev.data.cacheName ? ev.data : null);
+      };
+      try {
+        worker.postMessage({ type: "ptcb-cache-name" }, [channel.port2]);
+      } catch (err) {
+        clearTimeout(timer);
+        resolve(null);
+      }
+    });
+  }
+
+  /* A cache is usable offline only if it exists (never created here), carries a valid completion marker for its own
+     version (the same test as the worker's) and holds every file the marker lists. */
+  function cacheIsComplete(name, markerPath) {
+    return window.caches.has(name).then(function (exists) {
+      if (!exists) { return false; }
+      return window.caches.open(name).then(function (cache) {
+        return cache.match(new URL(markerPath, window.location.href).href).then(function (res) {
+          if (!res) { return false; }
+          return res.json().then(function (m) {
+            if (!m || typeof m.version !== "string" || name !== CACHE_PREFIX + m.version ||
+                !Array.isArray(m.precache) || m.precache.length === 0) {
+              return false;
+            }
+            return Promise.all(m.precache.map(function (e) {
+              return cache.match(new URL(e[0], window.location.href).href);
+            })).then(function (hits) {
+              return hits.every(Boolean);
+            });
+          });
         });
       });
     }).catch(function () { return false; });
+  }
+
+  function recordReadiness(value) {
+    doc.documentElement.setAttribute("data-ptcb-offline-ready", value ? "true" : "false");
+    return value;
+  }
+
+  /* Whether `worker` (by default the controller or the active worker) serves a complete cache. */
+  function hasFlashcardsCache(reg, worker) {
+    if (!("caches" in window)) { return Promise.resolve(recordReadiness(false)); }
+    worker = worker || navigator.serviceWorker.controller || (reg && reg.active);
+    return activeCacheInfo(worker).then(function (info) {
+      if (info) { return cacheIsComplete(info.cacheName, info.marker); }
+      return false;
+    }).then(recordReadiness);
   }
 
   function initServiceWorker() {
@@ -135,23 +182,19 @@
     }
 
     var hadController = Boolean(navigator.serviceWorker.controller);
-    if (hadController) {
-      ready = true;
-      renderReadyState();
-    } else {
+    if (!hadController) {
       setStatus("caching", "Caching reference for offline use\u2026", false);
     }
 
     navigator.serviceWorker.addEventListener("controllerchange", function () {
       if (hadController) {
         updateReady = true;
-        ready = true;
-        renderReadyState();
-      } else {
-        hadController = true;
-        ready = true;
-        renderReadyState();
       }
+      hadController = true;
+      hasFlashcardsCache(null).then(function (cached) {
+        ready = cached;
+        renderReadyState();
+      });
     });
 
     window.addEventListener("online", renderReadyState);
@@ -163,19 +206,21 @@
         if (!nw) { return; }
         nw.addEventListener("statechange", function () {
           if (nw.state === "installed" && navigator.serviceWorker.controller) {
-            updateReady = true;
-            ready = true;
-            renderReadyState();
+            hasFlashcardsCache(reg, nw).then(function (cached) {
+              if (cached) {
+                updateReady = true;
+                ready = true;
+                renderReadyState();
+              }
+            });
           }
         });
       });
 
       return navigator.serviceWorker.ready.then(function () {
-        return hasFlashcardsCache().then(function (cached) {
-          ready = Boolean(cached || navigator.serviceWorker.controller || reg.active);
-          if (ready) {
-            renderReadyState();
-          }
+        return hasFlashcardsCache(reg).then(function (cached) {
+          ready = cached;
+          renderReadyState();
         });
       }).then(function () {
         doc.addEventListener("visibilitychange", function () {

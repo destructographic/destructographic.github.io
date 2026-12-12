@@ -2,7 +2,7 @@
   "id": "/rx/flashcards/",
   "name": "PTCB Flashcards",
   "short_name": "PTCB Flashcards",
-  "description": "Offline mobile drug reference of 188 AI-assisted reviewed PTCE flashcards.",
+  "description": "PTCB Drug Reference: an offline pharmaceutical reference for PTCE study. AI-assisted review of U.S. federal sources, not human-verified. For exam preparation only.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
