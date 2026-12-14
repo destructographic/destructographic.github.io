@@ -24,8 +24,8 @@
  */
 
 var CACHE_PREFIX = "ptcb-flashcards-";
-var CACHE_VERSION = "b7ef193ef523";
-var CACHE_NAME = "ptcb-flashcards-b7ef193ef523";
+var CACHE_VERSION = "74dcd63bdb62";
+var CACHE_NAME = "ptcb-flashcards-74dcd63bdb62";
 var STAGING_NAME = CACHE_NAME + "-staging";
 /* Reserved key of the completion marker: inside the scope, never a precached path. */
 var MARKER_PATH = "__ptcb-cache-complete__";
@@ -226,7 +226,7 @@ var PRECACHE = [
   ["img/fd4afc.png", "e20860d639f9dd794820e5964cf8e4c24a3368939f806410eb3235bb03c3b768"],
   ["img/fe0d9a.png", "dd4d08aa2c9f1ca9ee2f5399124936d2140ae985b28fe48a278402ff387cebc2"],
   ["img/fe57ba.png", "621e535749209f09c7c00700d6535d96603a5953104a69df1c153d877fcd7b4e"],
-  ["index.html", "a28654f5c38fd93dece52ff1cffa41e59dea1929c639ebb7b5a0c67571145909"],
+  ["index.html", "2bb98ac1fb4c3a3df88e6ee4a876b985d5a31c1102a636261f55b528505680a5"],
   ["manifest.webmanifest", "d3549a58b4fb69520c8e97ff05f8011d40554a056789a026d80f77bf38d04b42"],
   ["pwa.css", "2b61966d684a7455223896cfde7e8f2817538874391700adecdb5156e63440c7"],
   ["pwa.js", "3cdd935c713c742fb6d9289755bb6fad075ae33fb66045381544dab8c0bc11f5"]
