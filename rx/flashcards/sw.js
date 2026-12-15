@@ -24,8 +24,8 @@
  */
 
 var CACHE_PREFIX = "ptcb-flashcards-";
-var CACHE_VERSION = "74dcd63bdb62";
-var CACHE_NAME = "ptcb-flashcards-74dcd63bdb62";
+var CACHE_VERSION = "db45a9f84e54";
+var CACHE_NAME = "ptcb-flashcards-db45a9f84e54";
 var STAGING_NAME = CACHE_NAME + "-staging";
 /* Reserved key of the completion marker: inside the scope, never a precached path. */
 var MARKER_PATH = "__ptcb-cache-complete__";
@@ -33,6 +33,12 @@ var FETCH_CONCURRENCY = 6;
 
 /* Precached files and their sha256 (index.html is stored once and served for both "./" and "index.html"). */
 var PRECACHE = [
+  ["about/install-android-dark.png", "a720a272a09fc97bae0e9f3e5322c35f3d80b67391f8c978206e046df4577853"],
+  ["about/install-android-light.png", "39b82802900c1534f5ddfe1ba35c4151a951c6bc687397fd6dc76d601287e911"],
+  ["about/install-ios-dark.png", "07f8d56675bb8893f15d472490028917c40915c635e033380d6a8a47f2c0a25b"],
+  ["about/install-ios-light.png", "14d9c895ec71b33099624697c4a843c967e37b94d1a254d2859c233e67798e93"],
+  ["about/update-notice-dark.png", "753890e168644a0e9f63597c18b92b8b803c8c72635a56676e32aae60c79d964"],
+  ["about/update-notice-light.png", "d8f271eb455b5ed972a6ab533c5ae3f8df2cf20399723eb2f9404b92ef9a007b"],
   ["icons/apple-touch-icon.png", "31d9b8c2838f2134841346c2775dee213aa9757c84be1979cd575c7dd535aeca"],
   ["icons/icon-192.png", "87718b684449608ba6f517266f7819a35b4e80b30251b7af4514b790ab47cf0d"],
   ["icons/icon-512.png", "509ab3069b3bf0959e06b1e0b50a28148a33b3000e633c2181d558d001188131"],
@@ -226,9 +232,9 @@ var PRECACHE = [
   ["img/fd4afc.png", "e20860d639f9dd794820e5964cf8e4c24a3368939f806410eb3235bb03c3b768"],
   ["img/fe0d9a.png", "dd4d08aa2c9f1ca9ee2f5399124936d2140ae985b28fe48a278402ff387cebc2"],
   ["img/fe57ba.png", "621e535749209f09c7c00700d6535d96603a5953104a69df1c153d877fcd7b4e"],
-  ["index.html", "2bb98ac1fb4c3a3df88e6ee4a876b985d5a31c1102a636261f55b528505680a5"],
+  ["index.html", "4ca4e9fa0a6566c9b155fcd4cdd9e538ba72148fec7a81d4051c075034393a87"],
   ["manifest.webmanifest", "d3549a58b4fb69520c8e97ff05f8011d40554a056789a026d80f77bf38d04b42"],
-  ["pwa.css", "2b61966d684a7455223896cfde7e8f2817538874391700adecdb5156e63440c7"],
+  ["pwa.css", "fe38d101d9edad0f986a180d103f40198ff2f9370a84ab067a2be8b5258fd28c"],
   ["pwa.js", "3cdd935c713c742fb6d9289755bb6fad075ae33fb66045381544dab8c0bc11f5"]
 ];
 

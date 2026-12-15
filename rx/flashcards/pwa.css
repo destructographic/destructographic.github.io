@@ -270,20 +270,153 @@
   color: var(--ink);
 }
 
-/* ==================== Relocated About Notes & Footer Branding ==================== */
+/* ==================== Revised About Section, Nested Install Guide & Illustrations ==================== */
 
-.about > .disc {
-  margin: .65rem 0 .85rem;
-  font-size: .85rem;
-  line-height: 1.5;
-  color: var(--muted);
+.about[open] > summary {
+  margin-bottom: .6rem;
 }
 
-.about > .prefnote {
-  margin: .95rem 0 .15rem;
-  padding-top: .7rem;
-  border-top: 1px solid var(--border-subtle);
-  font-size: .8rem;
+.about > h2:first-of-type {
+  margin-top: .25rem;
+}
+
+.about p {
+  margin: .45rem 0 .7rem;
+}
+
+.about strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.about-how {
+  margin: .15rem 0 .85rem;
+}
+
+.about-how > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.15rem;
+  padding: .2rem .65rem .2rem .55rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.about-how > summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-how > summary::before {
+  content: "";
+  width: .38rem;
+  height: .38rem;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms ease;
+}
+
+.about-how[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.about-how > summary:hover {
+  background: var(--surface-2);
+  border-color: var(--accent-border);
+  color: var(--accent-hover);
+}
+
+.about-how[open] > summary {
+  background: var(--accent-subtle);
+  border-color: var(--accent-border);
+  color: var(--accent-hover);
+}
+
+.about-how-body {
+  margin-top: .6rem;
+  padding: .1rem 0 .15rem .8rem;
+  border-left: 2px solid var(--border);
+}
+
+.about-how-body h3 {
+  margin: .75rem 0 .25rem;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.about-how-body h3:first-child {
+  margin-top: .1rem;
+}
+
+.about-how-body p {
+  margin: .25rem 0 .55rem;
+  font-size: .88rem;
+}
+
+.about-fig {
+  margin: .45rem 0 .9rem;
+}
+
+.about-fig-install {
+  max-width: 18.5rem;
+}
+
+.about-fig-notice {
+  max-width: 24rem;
+  padding: .45rem;
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: .65rem;
+}
+
+.about-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: .45rem;
+  border: 1px solid var(--border-subtle);
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-fig-notice .about-img {
+  border: 0;
+  border-radius: .35rem;
+}
+
+.about-img-light {
+  display: none;
+}
+
+:root[data-theme="light"] .about-img-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .about-img-light {
+  display: block;
+}
+
+.about-fig figcaption {
+  margin-top: .35rem;
+  font-size: .78rem;
+  line-height: 1.4;
+  color: var(--faint);
+}
+
+footer .prefnote {
+  margin-top: .45rem;
+  font-size: .78rem;
   line-height: 1.45;
   color: var(--faint);
 }
@@ -310,5 +443,11 @@
   .pwa-status,
   #theme {
     display: none !important;
+  }
+  .about-img-dark {
+    display: none;
+  }
+  .about-img-light {
+    display: block;
   }
 }
